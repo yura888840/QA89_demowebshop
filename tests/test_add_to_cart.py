@@ -8,7 +8,7 @@ def test_add_to_cart(driver):
     pdp = ProductPage(driver)
 
     home_page.click_first_featured_product()
-    prev_qty = pdp.count_shopping_cart_qty()
+    prev_qty = pdp.get_cart_qty()
     pdp.click_add_to_cart_btn()
 
-    assert prev_qty == pdp.count_shopping_cart_qty() - 1
+    assert prev_qty == pdp.get_cart_qty() - 1

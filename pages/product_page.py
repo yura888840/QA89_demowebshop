@@ -9,7 +9,7 @@ class ProductPage(BasePage):
     def click_add_to_cart_btn(self):
         self.click(self.ADD_TO_CART_BNT)
 
-    def count_shopping_cart_qty(self):
+    def get_cart_qty(self):
         counter = self.find(self.SHOPPING_CART_QTY_COUNT).text.strip("()")
 
         return int(counter)
