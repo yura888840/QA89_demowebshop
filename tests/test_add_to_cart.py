@@ -8,7 +8,20 @@ def test_add_to_cart(driver):
     pdp = ProductPage(driver)
 
     home_page.click_first_featured_product()
-    prev_qty = pdp.get_cart_qty()
+    qty_before = pdp.get_cart_qty()
     pdp.click_add_to_cart_btn()
 
-    assert prev_qty == pdp.get_cart_qty() - 1
+    assert qty_before == pdp.get_cart_qty() - 1
+
+def test_remove_from_cart(driver):
+    home_page = HomePage(driver)
+    pdp = ProductPage(driver)
+
+    home_page.click_first_featured_product()
+    pdp.click_add_to_cart_btn()
+
+    qty_before = pdp.get_cart_qty()
+
+    # go to cart page
+    # remove element
+    # compare qty against qty_before
