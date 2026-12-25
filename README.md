@@ -1,9 +1,6 @@
-POM
+POM project structure
 
-https://demowebshop.tricentis.com/
-
-Adding selenium and pytest
-uv add --dev pytest selenium
+Autotests for: https://demowebshop.tricentis.com/
 
 To run tests :
 python -m pytest -v
