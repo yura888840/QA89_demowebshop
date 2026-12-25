@@ -1,13 +1,12 @@
 from selenium.webdriver.support.wait import WebDriverWait
 from selenium.webdriver.support import expected_conditions
-from selenium.common import TimeoutException, NoSuchElementException
+from selenium.common import NoSuchElementException
 from pages.base_page import BasePage
-import time
-
 from selenium.webdriver.common.by import By
 
 class RegistrationPage(BasePage):
     REGISTER_NAV_LINK = (By.CSS_SELECTOR, "[href='/register']")
+    REGISTER_PAGE_TITLE = (By.XPATH, "//h1[text()='Register']")
     LOGOUT_NAV_LINK = (By.CSS_SELECTOR, "[href='/logout']")
     PERSONAL_DATA_GENDER_SELECT_MALE = (By.CSS_SELECTOR, "#gender-male")
     PERSONAL_DATA_FIRST_NAME_INPUT = (By.CSS_SELECTOR, "input[id='FirstName']")
@@ -19,7 +18,10 @@ class RegistrationPage(BasePage):
 
     def open_registration_page(self):
         self.click(self.REGISTER_NAV_LINK)
-        time.sleep(2)
+
+        WebDriverWait(self.driver, 5).until(
+            expected_conditions.visibility_of_element_located(self.REGISTER_PAGE_TITLE)
+        )
 
     def select_male_gender(self):
         self.click(self.PERSONAL_DATA_GENDER_SELECT_MALE)
