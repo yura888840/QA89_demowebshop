@@ -1,9 +1,17 @@
 import pytest
 from selenium import webdriver
 from pages.product_page import ProductPage
+from utils.logger_config import configure_logger
+import logging
+from pathlib import Path
+
+configure_logger()
+logger = logging.getLogger(__name__)
+SCREENSHOTS_DIR = Path(__file__).parent / "screenshots"
 
 @pytest.fixture
 def driver():
+    logger.info(f"Start driver")
     driver = webdriver.Chrome()
     driver.implicitly_wait(10)
     driver.maximize_window()
@@ -11,6 +19,7 @@ def driver():
 
     yield driver
 
+    logger.info(f"End driver")
     driver.quit()
 
 @pytest.fixture
