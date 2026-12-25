@@ -14,7 +14,7 @@ def driver():
     driver.quit()
 
 @pytest.fixture
-def ensure_cart_is_not_empty(driver):
+def ensure_cart_has_test_product(driver):
     pdp = ProductPage(driver)
     pdp.open_product_page()
     pdp.click_add_to_cart_btn()
