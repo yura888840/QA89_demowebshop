@@ -5,11 +5,11 @@ from selenium.common import TimeoutException
 from selenium.webdriver.common.by import By
 
 class LoginPage:
-    LOGIN_NAV_LINK = (By.CSS_SELECTOR, "[href='/login']") # а это что за тип данных ?
-    INPUT_EMAIL = (By.XPATH, '//input[@id="Email"]') # кортеж
+    LOGIN_NAV_LINK = (By.CSS_SELECTOR, "[href='/login']")
+    INPUT_EMAIL = (By.XPATH, '//input[@id="Email"]')
     INPUT_PASSWORD = (By.XPATH, '//input[@id="Password"]')
     LOGIN_BUTTON = (By.XPATH, '//input[@value="Log in"]')
-    LOGIN_ERRORS = (By.XPATH, '//div[@class="message-error"]') # упростить
+    LOGIN_ERRORS = (By.XPATH, '//div[@class="message-error"]')
     LOGOUT_NAV_LINK = (By.CSS_SELECTOR, '[href="/logout"]')
 
     def __init__(self, driver):

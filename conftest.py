@@ -1,5 +1,6 @@
 import pytest
 from selenium import webdriver
+from pages.product_page import ProductPage
 
 @pytest.fixture
 def driver():
@@ -12,4 +13,10 @@ def driver():
 
     driver.quit()
 
-    # как это работает ?
+@pytest.fixture
+def ensure_cart_is_not_empty(driver):
+    pdp = ProductPage(driver)
+    pdp.open_product_page()
+    pdp.click_add_to_cart_btn()
+
+    return driver
