@@ -9,7 +9,7 @@ UNREGISTERED_EMAIL = "manuelUnexisting@gmail.com"
 INVALID_EMAIL = "manuel+100gmail.com"
 INVALID_PASSWORD = "Manuel12345$"
 
-def test_login(driver):
+def test_login_success(driver):
     login_page = LoginPage(driver)
 
     login_page.open_login_page()
